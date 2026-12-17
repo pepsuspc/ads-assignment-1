@@ -74,11 +74,11 @@ def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
     # TODO (Commit 2): Replace each empty string with the tightest Big-O class
     return {
-        "snippet_1": "0(n)",
-        "snippet_2": "0(log n)",
-        "snippet_3": "0(n log n)",
-        "snippet_4": "0(n^2)",
-        "snippet_5": "0(n^3)",
+        "snippet_1": "O(n)",
+        "snippet_2": "O(log n)",
+        "snippet_3": "O(n log n)",
+        "snippet_4": "O(n^2)",
+        "snippet_5": "O(n^3)",
     }
 
 
