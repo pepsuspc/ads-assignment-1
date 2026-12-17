@@ -74,11 +74,11 @@ def snippet_complexities() -> dict[str, str]:
     """Return a dict mapping 'snippet_1'..'snippet_5' to their tight Big-O class."""
     # TODO (Commit 2): Replace each empty string with the tightest Big-O class
     return {
-        "snippet_1": "",
-        "snippet_2": "",
-        "snippet_3": "",
-        "snippet_4": "",
-        "snippet_5": "",
+        "snippet_1": "0(n)",
+        "snippet_2": "0(log n)",
+        "snippet_3": "0(n log n)",
+        "snippet_4": "0(n^2)",
+        "snippet_5": "0(n^3)",
     }
 
 
@@ -98,7 +98,9 @@ def big_o_witness() -> tuple[float, int]:
       - 0 <= t_O(n) <= c * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_O(n)
-    return (0, 0)
+    p = _load_params()
+    c = p["a1"] + p["b1"] + p["d1"]
+    return (c, 1)
 
 
 def big_omega_witness() -> tuple[float, int]:
@@ -109,7 +111,10 @@ def big_omega_witness() -> tuple[float, int]:
       - t_Omega(n) >= c * n^3 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c, n0) for YOUR personalized t_Omega(n)
-    return (0, 0)
+    p = _load_params()
+    c = p["a2"] / 2
+    n0 = max(1, math.ceil(2 * p["b2"] / p["a2"]))
+    return (c, n0)
 
 
 def big_theta_witness() -> tuple[float, float, int]:
@@ -120,7 +125,11 @@ def big_theta_witness() -> tuple[float, float, int]:
       - c2 * n^2 <= t_Theta(n) <= c1 * n^2 for ALL integers n >= n0
     """
     # TODO (Commit 2): Return a valid (c1, c2, n0) for YOUR personalized t_Theta(n)
-    return (0, 0, 0)
+    p = _load_params()
+    c1 = p["a3"] + p["d3"]
+    c2 = p["a3"] / 2
+    n0 = max(1, math.ceil(2 * p["b3"] / p["a3"]))
+    return (c1, c2, n0)
 
 
 def _print_personalized_equations() -> None:
